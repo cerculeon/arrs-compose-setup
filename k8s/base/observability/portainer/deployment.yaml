@@ -34,8 +34,7 @@ spec:
             - name: edge
               containerPort: 8000
               protocol: TCP
-          args:
-            - --host=tcp://localhost:9001
+          args: []
           volumeMounts:
             - name: portainer-data
               mountPath: /data
