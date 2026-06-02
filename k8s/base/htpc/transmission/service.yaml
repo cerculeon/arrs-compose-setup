@@ -19,7 +19,7 @@ spec:
       targetPort: 9091
       protocol: TCP
 ---
-# NodePort service for BitTorrent peer connectivity (port 51413)
+# NodePort service for BitTorrent peer connectivity (container port 51413)
 apiVersion: v1
 kind: Service
 metadata:
@@ -37,10 +37,8 @@ spec:
     - name: torrent-tcp
       port: 51413
       targetPort: 51413
-      nodePort: 51413
       protocol: TCP
     - name: torrent-udp
       port: 51413
       targetPort: 51413
-      nodePort: 51413
       protocol: UDP
