@@ -46,6 +46,7 @@ The HTPC stack in [htpcServices.yml](htpcServices.yml) includes:
 - Calibre-Web
 - Shelfmark
 - Audiobookshelf
+- Komga
 - Plex
 - Jellyfin
 - Tautulli
@@ -143,6 +144,7 @@ Optional but recommended:
     - Calibre-Web: http://<host>:8083
     - Shelfmark: http://<host>:8084
     - Audiobookshelf: http://<host>:13378
+    - Komga: http://<host>:25600
 
 6. Fix Beats config file ownership (required or Beats containers will exit on start):
 
@@ -259,6 +261,7 @@ Note: the observer script currently writes config output to HTPCconfig.yml as we
 ### Audiobook streaming
 
 - Audiobookshelf: dedicated audiobook and ebook streaming server with library management, progress sync, and mobile apps; shares the same `AUDIOBOOK_FOLDER` and `EBOOK_FOLDER` paths as LazyLibrarian
+- Komga: self-hosted comic and ebook server; uses `COMIC_FOLDER` and `EBOOK_FOLDER` as library mounts with persistent app state under `CONFIG_ROOT`
 - Calibre-Web: web UI for browsing and reading ebooks; uses the same `EBOOK_FOLDER` library path
 
 ### Media servers and analytics
