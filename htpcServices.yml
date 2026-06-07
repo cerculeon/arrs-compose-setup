@@ -211,6 +211,23 @@ services:
     networks:
       htpc_net:
         ipv4_address: 172.66.1.12
+  komga:
+    image: gotson/komga:latest
+    hostname: kom_host
+    container_name: komga
+    user: "1000:1000"
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - '${CONFIG_ROOT}/komga:/config'
+      - '${EBOOK_FOLDER}:/data/ebooks'
+      - '${COMIC_FOLDER}:/data/comics'
+    ports:
+      - '25600:25600'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.20
 
   # media servers
   jellyfin:
