@@ -168,11 +168,30 @@ services:
       - '${EBOOK_FOLDER}:/books'
       - '${COMPLETE_DOWNLOADS}:/downloads'
     ports:
-      - '8686:8686'
+      - '8789:8789'
     restart: unless-stopped
     networks:
       htpc_net:
         ipv4_address: 172.66.1.19
+  livrarr-audiobooks:
+    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha5
+    hostname: liv_audio_host
+    container_name: livrarr-audiobooks
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - UMASK_SET=022
+    volumes:
+      - '${CONFIG_ROOT}/livrarr-audiobooks:/config'
+      - '${AUDIOBOOK_FOLDER}:/books'
+      - '${COMPLETE_DOWNLOADS}:/downloads'
+    ports:
+      - '8790:8789'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.20  
   audiobookshelf:
     image: ghcr.io/advplyr/audiobookshelf:latest
     hostname: abs_host
@@ -198,6 +217,11 @@ services:
     image: lscr.io/linuxserver/jellyfin:latest
     hostname: jel_host
     container_name: jellyfin
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"
+      - "991"
     environment:
       - PUID=1000
       - PGID=1000
