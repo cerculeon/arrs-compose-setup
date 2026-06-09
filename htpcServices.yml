@@ -357,6 +357,7 @@ services:
 
 networks:
   htpc_net:
+    name: htpc_net
     ipam:
       driver: default
       config:
