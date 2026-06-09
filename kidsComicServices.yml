@@ -1,0 +1,42 @@
+---
+services:
+  mylar3-kids:
+    image: lscr.io/linuxserver/mylar3:latest
+    hostname: myl_kids_host
+    container_name: mylar3-kids
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+    volumes:
+      - '${CONFIG_ROOT}/mylar3-kids:/config'
+      - '${KIDS_COMIC_FOLDER}:/comics'
+    ports:
+      - '8091:8090'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.22
+
+  komga-kids:
+    image: gotson/komga:latest
+    hostname: kom_kids_host
+    container_name: komga-kids
+    user: "1000:1000"
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - '${CONFIG_ROOT}/komga-kids:/config'
+      - '${KIDS_EBOOK_FOLDER}:/data/ebooks'
+      - '${KIDS_COMIC_FOLDER}:/data/comics'
+    ports:
+      - '25601:25600'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.23
+
+networks:
+  htpc_net:
+    external: true
+    name: htpc_net

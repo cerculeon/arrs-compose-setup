@@ -5,9 +5,10 @@
 
 Docker Compose based Home Theater PC stack with optional observability services.
 
-This repository contains two related stacks:
+This repository contains three related stacks:
 
 - HTPC media services (downloaders, indexers, media managers, and media servers)
+- Kids comics services (isolated Mylar3 and Komga instances)
 - Observability services (Elasticsearch, Kibana, Portainer)
 
 The repository is designed for self-hosted environments and can be adapted to your own paths, network, and host layout.
@@ -61,16 +62,25 @@ The observability stack in [observabilityServices.yml](observabilityServices.yml
 - Kibana
 - Portainer
 
+The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes:
+
+- Mylar3 (kids instance)
+- Komga (kids instance)
+
 ## Repository Layout
 
 ```text
 .
 ├── htpcServices.yml
+├── kidsComicServices.yml
 ├── observabilityServices.yml
 ├── runHTPCStack.sh
+├── runKidsComicStack.sh
 ├── runObserverStack.sh
 ├── HTPC/
 │   └── HTPC_envValues.env
+├── KIDS/
+│   └── KIDS_envValues.env
 ├── OBSERVER/
 │   └── OBSERVER_envValues.env
 ├── filebeat/
@@ -114,12 +124,14 @@ Optional but recommended:
 1. Clone the repo.
 2. Copy and customize env files:
     - [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env)
+    - [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env)
     - [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env)
-    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example) and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
+    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example), [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example), and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
 3. Validate configuration (without starting containers):
 
 ```bash
 ./runHTPCStack.sh
+./runKidsComicStack.sh
 ./runObserverStack.sh
 ```
 
@@ -128,6 +140,7 @@ Optional but recommended:
 
 ```bash
 ./runHTPCStack.sh yes
+./runKidsComicStack.sh yes
 ./runObserverStack.sh yes
 ```
 
@@ -194,6 +207,16 @@ Defined in [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env):
 
 You can start from [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example).
 
+### Kids Env Variables
+
+Defined in [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env):
+
+- CONFIG_ROOT (set this to the same value used by HTPC services)
+- KIDS_COMIC_FOLDER
+- KIDS_EBOOK_FOLDER
+
+You can start from [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example).
+
 ### Beats Config
 
 - Filebeat config: [filebeat/filebeat.yml](filebeat/filebeat.yml)
@@ -243,6 +266,13 @@ Related config references:
 
 Note: the observer script currently writes config output to HTPCconfig.yml as well.
 
+### Kids comics stack script behavior
+
+[runKidsComicStack.sh](runKidsComicStack.sh):
+
+- With yes: runs docker compose up -d --build
+- Without yes: runs docker compose config and writes merged output to KIDSconfig.yml
+
 ## Service Reference
 
 ### Core media pipeline
@@ -257,6 +287,11 @@ Note: the observer script currently writes config output to HTPCconfig.yml as we
 - Livrarr: book/library management arr service; monitors, searches, and routes book downloads; shares the same `EBOOK_FOLDER` and `COMPLETE_DOWNLOADS` paths as Readarr and LazyLibrarian
 - Shelfmark: ebook search and download manager; integrates with existing downloader paths such as `COMPLETE_DOWNLOADS`
 - Mylar3: comics
+
+### Kids comics stack
+
+- Mylar3 (kids): isolated instance using `KIDS_COMIC_FOLDER` and `${CONFIG_ROOT}/mylar3-kids` for config
+- Komga (kids): isolated instance using `KIDS_COMIC_FOLDER`, `KIDS_EBOOK_FOLDER`, and `${CONFIG_ROOT}/komga-kids` for config
 
 ### Audiobook streaming
 
