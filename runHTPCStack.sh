@@ -7,11 +7,11 @@ if [ "$1" == "yes" ]; then
     # If the argument is "yes", run docker-compose up -d
     echo "Argument is 'yes'. Running docker-compose up -d..."
     echo "Current directory: $(pwd)"
-    docker compose -f htpcServices.yml --env-file HTPC/HTPC_envValues.env up -d --build
+    docker compose -p arrs -f htpcServices.yml --env-file HTPC/HTPC_envValues.env up -d --build
 else
     # If the argument is not "yes", run docker-compose config
     echo "Argument is not 'yes'. Running docker-compose config..."
-    docker compose -f htpcServices.yml --env-file HTPC/HTPC_envValues.env config >HTPCconfig.yml
+    docker compose -p arrs -f htpcServices.yml --env-file HTPC/HTPC_envValues.env config >HTPCconfig.yml
 fi
 
 # Display status
