@@ -54,6 +54,60 @@ services:
     depends_on:
       - elasticsearch
 
+  tautulli:
+    image: tautulli/tautulli
+    hostname: tau_host
+    container_name: tautulli
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+    volumes:
+      - '${CONFIG_ROOT}/tautulli:/config'
+    ports:
+      - '8181:8181'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.14
+
+  filebeat:
+    user: root
+    image: 'elastic/filebeat:8.19.16'
+    hostname: fil_host
+    container_name: filebeat
+    volumes:
+      - '/var/lib/docker:/var/lib/docker:ro'
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - '${HTPC_DOCKER_COMPOSE_ROOT}/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml'
+      - '${HTPC_DOCKER_COMPOSE_ROOT}/filebeat/modules.d:/usr/share/filebeat/modules.d'
+      - '${HTPC_DOCKER_COMPOSE_ROOT}/filebeat/filebeat-ilm.json:/usr/share/filebeat/filebeat-ilm.json:ro'
+      - '${CONFIG_ROOT}/filebeat/logs:/var/log/filebeat'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.15
+
+  metricbeat:
+    user: root
+    image: 'elastic/metricbeat:8.19.16'
+    hostname: met_host
+    container_name: metricbeat
+    environment:
+      - 'setup.kibana.host=${KIBANA_HOST}:5601'
+      - ELASTICSEARCH_HOSTS=http://${KIBANA_HOST}:9200
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - '/sys/fs/cgroup:/hostfs/sys/fs/cgroup:ro'
+      - '/proc:/hostfs/proc:ro'
+      - '/:/hostfs:ro'
+      - '${HTPC_DOCKER_COMPOSE_ROOT}/metricbeat/metricbeat.yml:/usr/share/metricbeat/metricbeat.yml'
+      - '${HTPC_DOCKER_COMPOSE_ROOT}/metricbeat/metricbeat-ilm.json:/usr/share/metricbeat/metricbeat-ilm.json:ro'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.16
+
 networks:
   htpc_net:
     external: true
