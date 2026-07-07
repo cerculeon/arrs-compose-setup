@@ -1,5 +1,15 @@
 filebeat.inputs:
   - type: filestream
+    id: sensors-json
+    paths:
+      - /var/log/sensors/sensors.json
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+
+  - type: filestream
     id: docker-container-logs
     paths:
       - /var/lib/docker/containers/*/*.log
