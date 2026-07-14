@@ -78,11 +78,11 @@ The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes
 ├── runKidsComicStack.sh
 ├── runObserverStack.sh
 ├── HTPC/
-│   └── HTPC_envValues.env
+│   └── HTPC_envValues.env.example
 ├── KIDS/
-│   └── KIDS_envValues.env
+│   └── KIDS_envValues.env.example
 ├── OBSERVER/
-│   └── OBSERVER_envValues.env
+│   └── OBSERVER_envValues.env.example
 ├── filebeat/
 │   └── filebeat.yml
 └── metricbeat/
@@ -97,13 +97,14 @@ The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes
 - Plex runs in host networking mode.
 - Filebeat and Metricbeat run on the HTPC host and ship logs/metrics to Elasticsearch/Kibana.
 - Elasticsearch/Kibana/Portainer are defined as a separate compose stack intended to run independently.
+- The kids comics and observability stacks both declare `htpc_net` as an external network. The HTPC stack must be brought up first so that this network exists before starting those stacks.
 
 Typical deployment pattern:
 
 1. Host A: HTPC stack from [htpcServices.yml](htpcServices.yml)
 2. Host B: Observability stack from [observabilityServices.yml](observabilityServices.yml)
 
-You can also co-locate both stacks if your host has sufficient resources and networking is adjusted.
+You can also co-locate all stacks on a single host if it has sufficient resources. When co-locating, bring up the HTPC stack first to create the `htpc_net` network.
 
 ## Prerequisites
 
@@ -123,10 +124,9 @@ Optional but recommended:
 
 1. Clone the repo.
 2. Copy and customize env files:
-    - [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env)
-    - [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env)
-    - [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env)
-    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example), [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example), and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
+    - Copy [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example) to `HTPC/HTPC_envValues.env` and adjust values.
+    - Copy [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example) to `KIDS/KIDS_envValues.env` and adjust values.
+    - Copy [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) to `OBSERVER/OBSERVER_envValues.env` and adjust values.
 3. Validate configuration (without starting containers):
 
 ```bash
@@ -178,7 +178,7 @@ See [Beats config file ownership error](#beats-config-file-ownership-error) in T
 
 ### HTPC Env Variables
 
-Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
+Defined in `HTPC/HTPC_envValues.env` (copy from [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example)):
 
 - MOVIE_FOLDER
 - TV_FOLDER
@@ -199,7 +199,7 @@ You can start from [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.exa
 
 ### Observer Env Variables
 
-Defined in [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env):
+Defined in `OBSERVER/OBSERVER_envValues.env` (copy from [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example)):
 
 - CONFIG_ROOT
 - KIBANA_HOST_IP
@@ -209,7 +209,7 @@ You can start from [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_e
 
 ### Kids Env Variables
 
-Defined in [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env):
+Defined in `KIDS/KIDS_envValues.env` (copy from [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example)):
 
 - CONFIG_ROOT (set this to the same value used by HTPC services)
 - KIDS_COMIC_FOLDER
@@ -261,10 +261,8 @@ Related config references:
 
 [runObserverStack.sh](runObserverStack.sh):
 
-- With yes: runs docker-compose up -d --build
-- Without yes: runs docker-compose config and writes merged output to HTPCconfig.yml
-
-Note: the observer script currently writes config output to HTPCconfig.yml as well.
+- With yes: runs docker compose up -d --build
+- Without yes: runs docker compose config and writes merged output to OBSERVERconfig.yml
 
 ### Kids comics stack script behavior
 

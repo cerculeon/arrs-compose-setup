@@ -10,9 +10,6 @@ if [ "$1" == "yes" ]; then
 else
     # If the argument is not "yes", run docker-compose config
     echo "Argument is not 'yes'. Running docker-compose config..."
-    docker compose -f observabilityServices.yml --env-file OBSERVER/OBSERVER_envValues.env config >HTPCconfig.yml
+    docker compose -f observabilityServices.yml --env-file OBSERVER/OBSERVER_envValues.env config >OBSERVERconfig.yml
 fi
-
-# Display status
-echo "Docker Compose stack has been started."
 

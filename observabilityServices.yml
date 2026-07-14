@@ -94,8 +94,8 @@ services:
     hostname: met_host
     container_name: metricbeat
     environment:
-      - 'setup.kibana.host=${KIBANA_HOST}:5601'
-      - ELASTICSEARCH_HOSTS=http://${KIBANA_HOST}:9200
+      - 'setup.kibana.host=${KIBANA_HOST_IP}:5601'
+      - ELASTICSEARCH_HOSTS=http://${KIBANA_HOST_IP}:9200
     volumes:
       - '/var/run/docker.sock:/var/run/docker.sock:ro'
       - '/sys/fs/cgroup:/hostfs/sys/fs/cgroup:ro'
