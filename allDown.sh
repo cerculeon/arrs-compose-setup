@@ -4,7 +4,7 @@ set -e
 # Tear down all compose stacks
 
 echo "WARNING: This will tear down all compose stacks."
-read -r -p "Are you sure? (y/n): " -n 1
+read -rp "Are you sure? (y/n): " -n 1
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "Tearing down all compose stacks..."

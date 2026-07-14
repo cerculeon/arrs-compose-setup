@@ -4,7 +4,7 @@ set -e
 # Start all compose stacks
 
 echo "WARNING: This will start all compose stacks."
-read -r -p "Are you sure? (y/n): " -n 1
+read -rp "Are you sure? (y/n): " -n 1
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "Starting all compose stacks..."
