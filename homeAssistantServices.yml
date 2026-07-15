@@ -1,0 +1,13 @@
+---
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    network_mode: host
+    privileged: true
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - '${CONFIG_ROOT}/homeassistant:/config'
+      - '/etc/localtime:/etc/localtime:ro'
+    restart: unless-stopped

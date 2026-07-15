@@ -5,9 +5,10 @@
 
 Docker Compose based Home Theater PC stack with optional observability services.
 
-This repository contains three related stacks:
+This repository contains four related stacks:
 
 - HTPC media services (downloaders, indexers, media managers, and media servers)
+- Home Assistant (dedicated host-networked home automation service)
 - Kids comics services (isolated Mylar3 and Komga instances)
 - Observability services (Elasticsearch, Kibana, Portainer)
 
@@ -62,6 +63,10 @@ The observability stack in [observabilityServices.yml](observabilityServices.yml
 - Kibana
 - Portainer
 
+The Home Assistant stack in [homeAssistantServices.yml](homeAssistantServices.yml) includes:
+
+- Home Assistant
+
 The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes:
 
 - Mylar3 (kids instance)
@@ -72,13 +77,17 @@ The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes
 ```text
 .
 ├── htpcServices.yml
+├── homeAssistantServices.yml
 ├── kidsComicServices.yml
 ├── observabilityServices.yml
 ├── runHTPCStack.sh
+├── runHomeAssistantStack.sh
 ├── runKidsComicStack.sh
 ├── runObserverStack.sh
 ├── HTPC/
 │   └── HTPC_envValues.env
+├── HOMEASSISTANT/
+│   └── HOMEASSISTANT_envValues.env
 ├── KIDS/
 │   └── KIDS_envValues.env
 ├── OBSERVER/
@@ -124,13 +133,15 @@ Optional but recommended:
 1. Clone the repo.
 2. Copy and customize env files:
     - [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env)
+    - [HOMEASSISTANT/HOMEASSISTANT_envValues.env](HOMEASSISTANT/HOMEASSISTANT_envValues.env)
     - [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env)
     - [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env)
-    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example), [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example), and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
+    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example), [HOMEASSISTANT/HOMEASSISTANT_envValues.env.example](HOMEASSISTANT/HOMEASSISTANT_envValues.env.example), [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example), and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
 3. Validate configuration (without starting containers):
 
 ```bash
 ./runHTPCStack.sh
+./runHomeAssistantStack.sh
 ./runKidsComicStack.sh
 ./runObserverStack.sh
 ```
@@ -140,6 +151,7 @@ Optional but recommended:
 
 ```bash
 ./runHTPCStack.sh yes
+./runHomeAssistantStack.sh yes
 ./runKidsComicStack.sh yes
 ./runObserverStack.sh yes
 ```
@@ -158,6 +170,7 @@ Optional but recommended:
     - Shelfmark: http://<host>:8084
     - Audiobookshelf: http://<host>:13378
     - Komga: http://<host>:25600
+    - Home Assistant: http://<host>:8123
 
 6. Fix Beats config file ownership (required or Beats containers will exit on start):
 
@@ -206,6 +219,14 @@ Defined in [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env):
 - BEATS_HOST
 
 You can start from [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example).
+
+### Home Assistant Env Variables
+
+Defined in [HOMEASSISTANT/HOMEASSISTANT_envValues.env](HOMEASSISTANT/HOMEASSISTANT_envValues.env):
+
+- CONFIG_ROOT
+
+You can start from [HOMEASSISTANT/HOMEASSISTANT_envValues.env.example](HOMEASSISTANT/HOMEASSISTANT_envValues.env.example).
 
 ### Kids Env Variables
 
@@ -265,6 +286,13 @@ Related config references:
 - Without yes: runs docker-compose config and writes merged output to HTPCconfig.yml
 
 Note: the observer script currently writes config output to HTPCconfig.yml as well.
+
+### Home Assistant stack script behavior
+
+[runHomeAssistantStack.sh](runHomeAssistantStack.sh):
+
+- With yes: runs docker compose up -d --build
+- Without yes: runs docker compose config and writes merged output to HOMEASSISTANTconfig.yml
 
 ### Kids comics stack script behavior
 
