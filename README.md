@@ -66,6 +66,7 @@ The observability stack in [observabilityServices.yml](observabilityServices.yml
 The Home Assistant stack in [homeAssistantServices.yml](homeAssistantServices.yml) includes:
 
 - Home Assistant
+- Uses host networking for local discovery and direct LAN integration
 
 The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes:
 

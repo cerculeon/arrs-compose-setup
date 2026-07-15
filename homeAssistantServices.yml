@@ -4,7 +4,6 @@ services:
     image: ghcr.io/home-assistant/home-assistant:stable
     container_name: homeassistant
     network_mode: host
-    privileged: true
     environment:
       - TZ=Europe/London
     volumes:

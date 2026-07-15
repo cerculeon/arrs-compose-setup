@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if [ "$1" == "yes" ]; then
     echo "Argument is 'yes'. Running docker compose up -d..."
