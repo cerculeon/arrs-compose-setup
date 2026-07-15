@@ -174,8 +174,8 @@ Optional but recommended:
     - Calibre-Web: http://<host>:8083
     - Shelfmark: http://<host>:8084
     - Audiobookshelf: http://<host>:13378
-    - Komga: http://<host>:25600
     - Home Assistant: http://<host>:8123
+    - Komga: http://<host>:25600
 
 6. Fix Beats config file ownership (required or Beats containers will exit on start):
 

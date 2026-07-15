@@ -5,7 +5,7 @@ services:
     container_name: homeassistant
     network_mode: host
     environment:
-      - TZ=Europe/London
+      - TZ=${TZ:-Europe/London}
     volumes:
       - '${CONFIG_ROOT}/homeassistant:/config'
       - '/etc/localtime:/etc/localtime:ro'
