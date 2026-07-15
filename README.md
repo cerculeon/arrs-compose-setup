@@ -207,7 +207,6 @@ Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
 - AUDIOBOOK_FOLDER
 - COMIC_FOLDER
 - CONFIG_ROOT
-- TZ (optional; defaults to Europe/London when unset)
 - KIBANA_HOST
 - BEATS_HOST
 - HTPC_DOCKER_COMPOSE_ROOT
@@ -231,6 +230,7 @@ You can start from [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_e
 Defined in [HOMEASSISTANT/HOMEASSISTANT_envValues.env](HOMEASSISTANT/HOMEASSISTANT_envValues.env):
 
 - CONFIG_ROOT
+- TZ (optional; defaults to Europe/London when unset)
 
 You can start from [HOMEASSISTANT/HOMEASSISTANT_envValues.env.example](HOMEASSISTANT/HOMEASSISTANT_envValues.env.example).
 
