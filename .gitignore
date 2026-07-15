@@ -3,5 +3,6 @@
 HTPC/HTPC_envValues.env
 OBSERVER/OBSERVER_envValues.env
 KIDS/KIDS_envValues.env
+HOMEASSISTANT/HOMEASSISTANT_envValues.env
 .vscode/*
 .vscode
