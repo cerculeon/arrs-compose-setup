@@ -67,6 +67,7 @@ The Home Assistant stack in [homeAssistantServices.yml](homeAssistantServices.ym
 
 - Home Assistant
 - Uses host networking for local discovery and direct LAN integration
+- Adds `NET_ADMIN` and `NET_RAW` capabilities for Bluetooth management
 
 The kids comics stack in [kidsComicServices.yml](kidsComicServices.yml) includes:
 
