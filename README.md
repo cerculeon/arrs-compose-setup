@@ -137,7 +137,11 @@ Optional but recommended:
     - [HOMEASSISTANT/HOMEASSISTANT_envValues.env](HOMEASSISTANT/HOMEASSISTANT_envValues.env)
     - [KIDS/KIDS_envValues.env](KIDS/KIDS_envValues.env)
     - [OBSERVER/OBSERVER_envValues.env](OBSERVER/OBSERVER_envValues.env)
-    - Use the provided templates: [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example), [HOMEASSISTANT/HOMEASSISTANT_envValues.env.example](HOMEASSISTANT/HOMEASSISTANT_envValues.env.example), [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example), and [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example) removing the .example
+    - Use the provided templates (remove the `.example` suffix):
+      - [HTPC/HTPC_envValues.env.example](HTPC/HTPC_envValues.env.example)
+      - [HOMEASSISTANT/HOMEASSISTANT_envValues.env.example](HOMEASSISTANT/HOMEASSISTANT_envValues.env.example)
+      - [KIDS/KIDS_envValues.env.example](KIDS/KIDS_envValues.env.example)
+      - [OBSERVER/OBSERVER_envValues.env.example](OBSERVER/OBSERVER_envValues.env.example)
 3. Validate configuration (without starting containers):
 
 ```bash
