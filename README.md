@@ -207,6 +207,7 @@ Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
 - AUDIOBOOK_FOLDER
 - COMIC_FOLDER
 - CONFIG_ROOT
+- TZ (optional; defaults to Europe/London when unset)
 - KIBANA_HOST
 - BEATS_HOST
 - HTPC_DOCKER_COMPOSE_ROOT
