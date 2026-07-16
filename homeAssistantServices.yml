@@ -12,4 +12,5 @@ services:
     volumes:
       - '${CONFIG_ROOT}/homeassistant:/config'
       - '/etc/localtime:/etc/localtime:ro'
+      - '/run/dbus:/run/dbus:ro'
     restart: unless-stopped
