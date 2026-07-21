@@ -173,6 +173,25 @@ services:
     networks:
       htpc_net:
         ipv4_address: 172.66.1.19
+  donnabooks:
+    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha6
+    hostname: donna_liv_host
+    container_name: donnabooks
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - UMASK_SET=022
+    volumes:
+      - '${CONFIG_ROOT}/donnabooks:/config'
+      - '${DONNA_EBOOKS}:/books'
+      - '${COMPLETE_DOWNLOADS}:/downloads'
+    ports:
+      - '8791:8789'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.22
   livrarr-audiobooks:
     image: ghcr.io/kkodecs/livrarr:0.1.0-alpha6
     hostname: liv_audio_host

@@ -45,6 +45,7 @@ The HTPC stack in [htpcServices.yml](htpcServices.yml) includes:
 - Readarr
 - LazyLibrarian
 - Livrarr
+- Livrarr (donnabooks — Donna's personal ebook instance)
 - Calibre-Web
 - Shelfmark
 - Audiobookshelf
@@ -171,7 +172,8 @@ Optional but recommended:
     - Transmission: http://<host>:9091
     - Jellyfin: http://<host>:8096
     - LazyLibrarian: http://<host>:5299
-    - Livrarr: http://<host>:8686
+    - Livrarr: http://<host>:8789
+    - donnabooks (Livrarr): http://<host>:8791
     - Readarr: http://<host>:8787
     - Calibre-Web: http://<host>:8083
     - Shelfmark: http://<host>:8084
@@ -208,6 +210,7 @@ Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
 - EBOOK_FOLDER
 - AUDIOBOOK_FOLDER
 - COMIC_FOLDER
+- DONNA_EBOOKS
 - CONFIG_ROOT
 - KIBANA_HOST
 - BEATS_HOST
@@ -321,6 +324,7 @@ Note: the observer script currently writes config output to HTPCconfig.yml as we
 - Readarr: automated book release monitoring and download orchestration via integrated download clients
 - LazyLibrarian: ebook/audiobook library management and post-processing after downloads; integrates with SABnzbd, Transmission, and Prowlarr; the `linuxserver/mods:lazylibrarian-ffmpeg` mod enables audiobook post-processing
 - Livrarr: book/library management arr service; monitors, searches, and routes book downloads; shares the same `EBOOK_FOLDER` and `COMPLETE_DOWNLOADS` paths as Readarr and LazyLibrarian
+- donnabooks (Livrarr): dedicated Livrarr instance for Donna's personal ebook library; uses the separate `DONNA_EBOOKS` path and `COMPLETE_DOWNLOADS` for downloads; config is isolated under `${CONFIG_ROOT}/donnabooks`
 - Shelfmark: ebook search and download manager; integrates with existing downloader paths such as `COMPLETE_DOWNLOADS`
 - Mylar3: comics
 
