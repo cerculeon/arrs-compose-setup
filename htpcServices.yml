@@ -155,7 +155,7 @@ services:
       htpc_net:
         ipv4_address: 172.66.1.10
   livrarr:
-    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha5
+    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha6
     hostname: liv_host
     container_name: livrarr
     environment:
@@ -174,7 +174,7 @@ services:
       htpc_net:
         ipv4_address: 172.66.1.19
   livrarr-audiobooks:
-    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha5
+    image: ghcr.io/kkodecs/livrarr:0.1.0-alpha6
     hostname: liv_audio_host
     container_name: livrarr-audiobooks
     environment:
