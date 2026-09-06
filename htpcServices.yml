@@ -43,6 +43,25 @@ services:
     networks:
       htpc_net:
         ipv4_address: 172.66.1.2
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    hostname: baz_host
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - UMASK_SET=002
+    volumes:
+      - '${CONFIG_ROOT}/bazarr:/config'
+      - '${TV_FOLDER}:/tv'
+      - '${MOVIE_FOLDER}:/movies'
+    ports:
+      - '6767:6767'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.8
 
   # indexer management
   prowlarr:
@@ -302,6 +321,30 @@ services:
     networks:
       htpc_net:
         ipv4_address: 172.66.1.18
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    hostname: qbit_host
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - WEBUI_PORT=8083
+      - TORRENTING_PORT=6881
+    volumes:
+      - '${CONFIG_ROOT}/qbittorrent:/config'
+      - '${COMPLETE_DOWNLOADS}:/downloads'
+      - '${WATCH_FOLDER}:/watch'
+    ports:
+      - '8083:8083'
+      - '6881:6881'
+      - '6881:6881/udp'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.71
+
 
 networks:
   htpc_net:
