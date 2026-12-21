@@ -136,7 +136,7 @@ services:
       htpc_net:
         ipv4_address: 172.66.1.6
   sportarr:
-    image: ghcr.io/sportarr/sportarr:latest
+    image: sportarr/sportarr:latest
     hostname: spo_host
     container_name: sportarr
     environment:
