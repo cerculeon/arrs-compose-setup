@@ -321,6 +321,7 @@ Note: the observer script currently writes config output to HTPCconfig.yml as we
 - Prowlarr: indexer manager
 - Radarr: movies
 - Sonarr: TV series
+- Sportarr: sports events/leagues; uses `SPORTS_FOLDER` and `COMPLETE_DOWNLOADS`, with persistent config in `${CONFIG_ROOT}/sportarr`. Its API key is generated in the app UI; if automation needs it, store it as the GitHub Secret `SPORTARR_API_KEY` (never commit it)
 - Readarr: automated book release monitoring and download orchestration via integrated download clients
 - LazyLibrarian: ebook/audiobook library management and post-processing after downloads; integrates with SABnzbd, Transmission, and Prowlarr; the `linuxserver/mods:lazylibrarian-ffmpeg` mod enables audiobook post-processing
 - Livrarr: book/library management arr service; monitors, searches, and routes book downloads; shares the same `EBOOK_FOLDER` and `COMPLETE_DOWNLOADS` paths as Readarr and LazyLibrarian
