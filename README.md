@@ -41,6 +41,7 @@ The HTPC stack in [htpcServices.yml](htpcServices.yml) includes:
 - Prowlarr
 - Radarr
 - Sonarr
+- Sportarr
 - Mylar3
 - Readarr
 - LazyLibrarian
@@ -166,6 +167,7 @@ Optional but recommended:
 5. Open service UIs (examples):
     - Sonarr: http://<host>:8989
     - Radarr: http://<host>:7878
+    - Sportarr: http://<host>:1867
     - Prowlarr: http://<host>:9696
     - SABnzbd: http://<host>:8088
     - Transmission: http://<host>:9091
@@ -208,6 +210,7 @@ Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
 - EBOOK_FOLDER
 - AUDIOBOOK_FOLDER
 - COMIC_FOLDER
+- SPORTS_FOLDER
 - CONFIG_ROOT
 - KIBANA_HOST
 - BEATS_HOST
