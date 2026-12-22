@@ -285,6 +285,7 @@ services:
       - ${CONFIG_ROOT}/jellyfin:/config
       - ${TV_FOLDER}:/data/tvshows
       - ${MOVIE_FOLDER}:/data/movies
+      - ${SPORTS_FOLDER}:/data/sports
       - ${CONFIG_ROOT}/jellyfin/plugins:/plugins
     ports:
       - 8096:8096
