@@ -41,6 +41,7 @@ The HTPC stack in [htpcServices.yml](htpcServices.yml) includes:
 - Prowlarr
 - Radarr
 - Sonarr
+- Sportarr
 - Mylar3
 - Readarr
 - LazyLibrarian
@@ -166,6 +167,7 @@ Optional but recommended:
 5. Open service UIs (examples):
     - Sonarr: http://<host>:8989
     - Radarr: http://<host>:7878
+    - Sportarr: http://<host>:1867
     - Prowlarr: http://<host>:9696
     - SABnzbd: http://<host>:8088
     - Transmission: http://<host>:9091
@@ -208,6 +210,7 @@ Defined in [HTPC/HTPC_envValues.env](HTPC/HTPC_envValues.env):
 - EBOOK_FOLDER
 - AUDIOBOOK_FOLDER
 - COMIC_FOLDER
+- SPORTS_FOLDER
 - CONFIG_ROOT
 - KIBANA_HOST
 - BEATS_HOST
@@ -318,6 +321,7 @@ Note: the observer script currently writes config output to HTPCconfig.yml as we
 - Prowlarr: indexer manager
 - Radarr: movies
 - Sonarr: TV series
+- Sportarr: sports events/leagues; uses `SPORTS_FOLDER` and `COMPLETE_DOWNLOADS`, with persistent config in `${CONFIG_ROOT}/sportarr`. Its API key is generated in the app UI; if automation needs it, store it as the GitHub Secret `SPORTARR_API_KEY` (never commit it)
 - Readarr: automated book release monitoring and download orchestration via integrated download clients
 - LazyLibrarian: ebook/audiobook library management and post-processing after downloads; integrates with SABnzbd, Transmission, and Prowlarr; the `linuxserver/mods:lazylibrarian-ffmpeg` mod enables audiobook post-processing
 - Livrarr: book/library management arr service; monitors, searches, and routes book downloads; shares the same `EBOOK_FOLDER` and `COMPLETE_DOWNLOADS` paths as Readarr and LazyLibrarian

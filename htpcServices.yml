@@ -135,6 +135,25 @@ services:
     networks:
       htpc_net:
         ipv4_address: 172.66.1.6
+  sportarr:
+    image: sportarr/sportarr:latest
+    hostname: spo_host
+    container_name: sportarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - UMASK_SET=002
+    volumes:
+      - '${CONFIG_ROOT}/sportarr:/config'
+      - '${SPORTS_FOLDER}:/sports'
+      - '${COMPLETE_DOWNLOADS}:/downloads'
+    ports:
+      - '1867:1867'
+    restart: unless-stopped
+    networks:
+      htpc_net:
+        ipv4_address: 172.66.1.22
 
   # comic management
   mylar3:
@@ -266,6 +285,7 @@ services:
       - ${CONFIG_ROOT}/jellyfin:/config
       - ${TV_FOLDER}:/data/tvshows
       - ${MOVIE_FOLDER}:/data/movies
+      - ${SPORTS_FOLDER}:/data/sports
       - ${CONFIG_ROOT}/jellyfin/plugins:/plugins
     ports:
       - 8096:8096
